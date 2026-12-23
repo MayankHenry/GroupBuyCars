@@ -1,0 +1,10 @@
+target/
+node_modules/
+dist/
+.env
+.idea/
+.vscode/
+*.iml
+__pycache__/
+.venv/
+mlruns/

@@ -1,0 +1,34 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: groupbuy-backend
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/groupbuy}
+    username: ${DB_USER:groupbuy}
+    password: ${DB_PASSWORD:groupbuy}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+  flyway:
+    enabled: true
+
+app:
+  jwt:
+    # Must be at least 32 bytes. Override with JWT_SECRET outside local dev.
+    secret: ${JWT_SECRET:dev-only-secret-change-me-dev-only-secret-change-me}
+    expiration-minutes: ${JWT_EXPIRATION_MINUTES:120}
+  admin:
+    # Dev defaults only. Override in any shared environment.
+    email: ${ADMIN_EMAIL:admin@groupbuy.local}
+    password: ${ADMIN_PASSWORD:Admin@12345}
+  cors:
+    allowed-origins: ${CORS_ORIGINS:http://localhost:5173}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health

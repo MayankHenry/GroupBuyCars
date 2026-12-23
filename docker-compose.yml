@@ -1,0 +1,20 @@
+services:
+  postgres:
+    image: pgvector/pgvector:pg16
+    container_name: groupbuy-postgres
+    environment:
+      POSTGRES_DB: groupbuy
+      POSTGRES_USER: groupbuy
+      POSTGRES_PASSWORD: groupbuy
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U groupbuy -d groupbuy"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  pgdata:
