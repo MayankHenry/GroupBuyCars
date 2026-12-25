@@ -5,7 +5,7 @@ spring:
   application:
     name: groupbuy-backend
   datasource:
-    url: ${DB_URL:jdbc:postgresql://localhost:5432/groupbuy}
+    url: ${DB_URL:jdbc:postgresql://localhost:5433/groupbuy}
     username: ${DB_USER:groupbuy}
     password: ${DB_PASSWORD:groupbuy}
   jpa:
@@ -26,6 +26,11 @@ app:
     password: ${ADMIN_PASSWORD:Admin@12345}
   cors:
     allowed-origins: ${CORS_ORIGINS:http://localhost:5173}
+  groups:
+    default-min-size: ${GROUPS_DEFAULT_MIN_SIZE:5}
+    quote-window-minutes: ${GROUPS_QUOTE_WINDOW_MINUTES:4320}   # 72 hours
+    collect-window-days: ${GROUPS_COLLECT_WINDOW_DAYS:30}
+    scheduler-interval-ms: ${GROUPS_SCHEDULER_INTERVAL_MS:60000}
 
 management:
   endpoints:
