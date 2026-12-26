@@ -31,6 +31,11 @@ app:
     quote-window-minutes: ${GROUPS_QUOTE_WINDOW_MINUTES:4320}   # 72 hours
     collect-window-days: ${GROUPS_COLLECT_WINDOW_DAYS:30}
     scheduler-interval-ms: ${GROUPS_SCHEDULER_INTERVAL_MS:60000}
+  quotes:
+    max-revisions: ${QUOTES_MAX_REVISIONS:2}
+    min-validity-days-after-deadline: ${QUOTES_MIN_VALIDITY_DAYS:3}
+    max-validity-days: ${QUOTES_MAX_VALIDITY_DAYS:90}
+    ex-showroom-tolerance-percent: ${QUOTES_EX_SHOWROOM_TOLERANCE:10}
 
 management:
   endpoints:
